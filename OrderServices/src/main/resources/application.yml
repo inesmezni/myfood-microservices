@@ -1,0 +1,32 @@
+server:
+  port: 8081
+  error:
+    include-message: always   # affiche les messages d'erreur dans Postman
+
+spring:
+  web:
+    error:
+      include-message: always
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/dbOrder?createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+  kafka:
+    # Le reste de la config Kafka est dans le package config
+    # (KafkaProducerConfig et KafkaConsumerConfig)
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: order-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
